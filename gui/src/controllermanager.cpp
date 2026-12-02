@@ -647,6 +647,10 @@ inline bool Controller::HandleSensorEvent(SDL_ControllerSensorEvent event)
 
 inline bool Controller::HandleTouchpadEvent(SDL_ControllerTouchpadEvent event)
 {
+	// fork Annes: effleurer le pavé ne fait rien, seul le clic (bouton TOUCHPAD) est transmis
+	// shortcut: coupe aussi les swipes et la position du clic, à revoir si un jeu en a besoin
+	(void)event;
+	return false;
 	auto key = qMakePair(event.touchpad, event.finger);
 	bool exists = touch_ids.contains(key);
 	uint8_t chiaki_id;
