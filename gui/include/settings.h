@@ -260,7 +260,7 @@ class Settings : public QObject
 		void SetLogVerbose(bool enabled)		{ settings.setValue("settings/log_verbose", enabled); }
 		bool GetLogSanitize() const            { return settings.value("settings/log_sanitize", true).toBool(); }
 		void SetLogSanitize(bool enabled)      { settings.setValue("settings/log_sanitize", enabled); }
-		bool GetVSyncEnabled() const           { return settings.value("settings/vsync", false).toBool(); }
+		bool GetVSyncEnabled() const           { return false; } // fork Annes: figé, FreeSync gère le tearing sans le frame de retard du vsync
 		void SetVSyncEnabled(bool enabled)     { settings.setValue("settings/vsync", enabled); }
 		uint32_t GetLogLevelMask();
 
@@ -359,7 +359,7 @@ class Settings : public QObject
 
 		QString GetHardwareDecoder() const;
 		void SetHardwareDecoder(const QString &hw_decoder);
-		bool GetUseZeroCopy() const { return settings.value("settings/use_zero_copy", true).toBool(); }
+		bool GetUseZeroCopy() const { return true; } // fork Annes: figé (pas de copie GPU->CPU du décodage)
 		void SetUseZeroCopy(bool enabled) { settings.setValue("settings/use_zero_copy", enabled); }
 		bool GetVulkanDeferredSwap() const { return settings.value("settings/vulkan_deferred_swap", false).toBool(); }
 		void SetVulkanDeferredSwap(bool enabled) { settings.setValue("settings/vulkan_deferred_swap", enabled); }
@@ -518,7 +518,7 @@ class Settings : public QObject
 		void SetPlaceboPlaneDownscaler(PlaceboDownscaler downscaler);
 
 		PlaceboFrameMixer GetPlaceboFrameMixer() const;
-		bool GetDirectFrameMapping() const { return settings.value("settings/direct_frame_mapping", true).toBool(); }
+		bool GetDirectFrameMapping() const { return true; } // fork Annes: figé, contourne la file d'images
 		void SetDirectFrameMapping(bool enabled) { settings.setValue("settings/direct_frame_mapping", enabled); }
 		void SetPlaceboFrameMixer(PlaceboFrameMixer frame_mixer);
 

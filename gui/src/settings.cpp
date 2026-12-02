@@ -604,9 +604,9 @@ static const ChiakiCodec codec_default_ps4 = CHIAKI_CODEC_H264;
 
 static ChiakiCodec clampCodecForBackend(RenderBackend backend, ChiakiCodec codec)
 {
-	if (backend == RenderBackend::OpenGL && codec == CHIAKI_CODEC_H265_HDR)
-		return CHIAKI_CODEC_H265;
-	return codec;
+	// fork Annes: toujours SDR ; écrans SDR (G24C4, Deck), un flux HDR serait tone-mappé et l'image changerait
+	(void)backend;
+	return codec == CHIAKI_CODEC_H265_HDR ? CHIAKI_CODEC_H265 : codec;
 }
 
 ChiakiCodec Settings::GetCodecPS4() const
@@ -690,8 +690,7 @@ static const PlaceboPreset placebo_preset_default = PlaceboPreset::HighQuality;
 
 PlaceboPreset Settings::GetPlaceboPreset() const
 {
-	auto v = settings.value("settings/placebo_preset", placebo_preset_values[placebo_preset_default]).toString();
-	return placebo_preset_values.key(v, placebo_preset_default);
+	return PlaceboPreset::Fast; // fork Annes: figé, rendu libplacebo le plus court (ni deband, ni peak detect, ni tone mapping lourd)
 }
 
 void Settings::SetPlaceboPreset(PlaceboPreset preset)
@@ -1298,8 +1297,7 @@ void Settings::SetPlaceboPlaneDownscaler(PlaceboDownscaler downscaler)
 
 PlaceboFrameMixer Settings::GetPlaceboFrameMixer() const
 {
-	auto v = settings.value(frame_mixer_key, placebo_frame_mixer_values[placebo_frame_mixer_default]).toString().toLower();
-	return placebo_frame_mixer_lookup.value(v, placebo_frame_mixer_default);
+	return PlaceboFrameMixer::None; // fork Annes: figé, le mixage d'images retarde l'affichage
 }
 
 void Settings::SetPlaceboFrameMixer(PlaceboFrameMixer frame_mixer)
