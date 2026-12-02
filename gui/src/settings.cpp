@@ -690,7 +690,7 @@ static const PlaceboPreset placebo_preset_default = PlaceboPreset::HighQuality;
 
 PlaceboPreset Settings::GetPlaceboPreset() const
 {
-	return PlaceboPreset::Fast; // fork Annes: figé, rendu libplacebo le plus court (ni deband, ni peak detect, ni tone mapping lourd)
+	return PlaceboPreset::HighQuality; // fork Annes: figé ; deband contre le banding H265, coût < 1 ms sur RTX 4070 Ti S, frame mixer coupé à part
 }
 
 void Settings::SetPlaceboPreset(PlaceboPreset preset)
